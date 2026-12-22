@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Menu 3D DUO Bar</title>
+<meta name="claude:search" content="Menu de restaurant sur téléphone avec huit plats à voir en 3D avant de commander. On parcourt les entrées, pizzas, plats et desserts avec leurs prix, on fait tourner et on agrandit chaque plat, puis on compose une sélection à montrer au serveur. Deux grands aplats rose et bordeaux. Aussi appelé carte interactive, menu QR code ou carte 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--a:light-dark(#ffd3cf,#35070e);--b:light-dark(#6b0f1a,#5a0c16);--ia:light-dark(#4a0911,#ffdeda);--ib:#ffe3df;--hot:#ff4a26;--hi:#2b0509}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--a);color:var(--ia);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Figtree,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}p{margin:0}
+button{font:700 16px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:10px 20px;border:0;border-radius:99px;background:var(--hot);color:var(--hi);cursor:pointer}
+button.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+[hidden]{display:none!important}
+header{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);padding:26px 0 18px;text-align:center}
+h1{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(46px,13vw,120px);font-weight:700}
+h1 span:first-child{text-align:right;padding-right:.16em}h1 span:last-child{text-align:left;padding-left:.16em;color:var(--ib)}
+header img{display:block;height:auto;width:min(118%,680px);max-width:none;margin:0 50%;transform:translateX(-50%)}
+header p{display:grid;grid-template-columns:1fr 1fr;font-weight:500;max-width:900px;margin:auto}header p span{padding:0 16px}header p span:last-child{color:var(--ib)}
+nav{position:sticky;top:0;z-index:3;display:flex;justify-content:center;background:var(--hot)}
+nav a{flex:0 1 auto;padding:14px clamp(9px,3vw,26px);color:var(--hi);font-weight:700;text-decoration:none}nav a:focus-visible{outline-color:var(--hi);outline-offset:-4px}
+section{padding:40px max(5vw,16px) 48px}section:nth-of-type(even){background:var(--b);color:var(--ib)}
+section>div,footer>*{max-width:1160px;margin-inline:auto}
+h2{font-size:clamp(30px,6vw,46px)}
+.l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 48px;margin-top:12px}
+article button.p{display:block;width:100%;padding:0;background:none;border-radius:24px}
+article img{display:block;width:100%;aspect-ratio:900/680;object-fit:contain}
+.t{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.t b{flex:none}h3{font-size:20px;font-weight:500}.t b{font:700 20px Unbounded,Figtree,sans-serif;white-space:nowrap}
+article p{margin:6px 0 14px}.r{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:36px max(5vw,16px) 120px;background:var(--hi);color:var(--ib)}footer p+p{margin-top:12px}
+#bar{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,calc(100% - 32px));display:flex;justify-content:space-between;padding:16px 24px;box-shadow:0 6px 24px #0006}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--a);color:var(--ia)}dialog::backdrop{background:#2b0509cc}
+#v[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#s{position:relative;background:radial-gradient(circle at 50% 45%,#fff3f0,#ffd3cf 75%);color:#4a0911;overflow:hidden}
+model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-color:transparent;background:none}
+#po{position:absolute;inset:0;margin:auto;width:min(100%,760px);pointer-events:none}
+#st{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;font-weight:500;pointer-events:none}
+#pg{display:block;height:6px;max-width:240px;margin:8px auto 0;border-radius:9px;background:#6b0f1a33;overflow:hidden}#pg i{display:block;height:100%;width:0;background:#6b0f1a}
+.x{position:absolute;top:14px;right:14px;z-index:2;background:#6b0f1a;color:#ffe3df}
+#i{padding:20px max(5vw,16px) 22px;background:var(--b);color:var(--ib)}#i>*{max-width:760px;margin-inline:auto}#i p{margin-block:6px 14px}#i h2{font-size:21px;font-weight:500}
+#ar{position:absolute;left:14px;top:14px;background:#6b0f1a;color:#ffe3df}
+#o{width:min(560px,100%);height:auto;max-height:92%;margin:auto auto 0;border-radius:24px 24px 0 0;padding:28px 20px}#o h2{font-size:26px}
+#o li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}#o ul{list-style:none;margin:14px 0;padding:0}
+.q{display:flex;align-items:center;gap:6px}.q button{min-width:44px;min-height:44px;padding:0;font-size:20px}
+#to{display:flex;justify-content:space-between;font:700 20px Unbounded,Figtree,sans-serif;margin:16px 0}#o p{margin-bottom:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1 aria-label="DUO Bar"><span>DUO</span><span>Bar</span></h1><img src="plats/burger.webp" width="900" height="680" alt="Bacon cheese burger, illustration 3D"><p><span>Regardez votre plat</span><span>avant de commander</span></p></header>
+<nav aria-label="Catégories"><a href="#entrees">Entrées</a><a href="#pizzas">Pizzas</a><a href="#plats">Plats</a><a href="#desserts">Desserts</a></nav>
+<main id="m"></main>
+<footer><p id="tb" hidden></p><p>DUO Bar, 51 boulevard du Général d’Armée Jean Simon, 75013 Paris</p>
+<p>Prototype. Sélection de 8 plats du menu midi, noms et prix relevés sur <a style="color:inherit" href="https://www.duobar.paris/menus">duobar.paris</a> le 22 décembre 2026. Les images et modèles 3D sont des illustrations, pas les plats réels : dressage et garnitures peuvent différer. Pour les allergènes, demandez au serveur.</p></footer>
+<button id="bar" hidden><span>Ma sélection</span><span id="bt"></span></button>
+<dialog id="v" aria-labelledby="vn"><div id="s"><img id="po" alt=""><div id="mv" style="height:100%"></div><button id="ar" hidden>Voir sur ma table</button><button class="x" data-x>Fermer</button><div id="st"><span id="sx" role="status"></span><span id="pg"><i></i></span></div></div>
+<div id="i"><div class="t"><h2 id="vn"></h2><b id="vp"></b></div><p id="vd"></p><div class="r"><button id="va"></button><button class="o" id="vs">Plat suivant</button></div></div></dialog>
+<dialog id="o" aria-labelledby="ot"><h2 id="ot">Ma sélection</h2><ul id="ol"></ul><div id="to"><span>Total</span><span id="ov"></span></div><p>Montrez cet écran au serveur pour commander. Rien n’est envoyé en cuisine.</p><div class="r"><button data-x>Revenir au menu</button><button class="o" id="oc">Tout effacer</button></div></dialog>
+<script>{
+// La carte. Pour remplacer un plat : changer le texte ici, puis déposer plats/<id>.glb (modèle 3D) et plats/<id>.webp (image).
+const C=[['entrees','Entrées'],['pizzas','Pizzas'],['plats','Plats'],['desserts','Desserts']];
+const D=[
+{id:'gyozas',c:'entrees',n:'Gyozas aux crevettes',p:12,d:'Raviolis grillés, crevettes.'},
+{id:'burrata',c:'entrees',n:'Burrata tomates',p:14,d:'Burrata, tomates.'},
+{id:'diavola',c:'pizzas',n:'Diavola',p:21,d:'Tomate, mozzarella, roquette, spianata.'},
+{id:'bufala',c:'pizzas',n:'Bufala',p:23,d:'Tomate, mozzarella, basilic frais. Jambon de Parme en option, + 6 €.'},
+{id:'burger',c:'plats',n:'Bacon cheese burger du Duo Bar',p:24,d:'Bœuf 170 g, bacon, fromage.'},
+{id:'saumon',c:'plats',n:'Pavé de saumon rôti',p:31,d:'Sauce vin blanc, purée.'},
+{id:'brulee',c:'desserts',n:'Crème brûlée vanille',p:11,d:'Crème à la vanille, caramel craquant.'},
+{id:'moelleux',c:'desserts',n:'Moelleux au chocolat',p:13,d:'Servi avec glace vanille ou chantilly.'}];
+const KO={'brulee':712,'bufala':895,'burger':887,'burrata':596,'diavola':849,'gyozas':479,'moelleux':689,'saumon':864};
+const $=i=>document.getElementById(i),eu=x=>x+' €',by=i=>D.find(d=>d.id===i),mo=i=>(KO[i]/1024).toFixed(1).replace('.',',')+' Mo';
+let sel={},cur,mv,lib;
+try{const s=JSON.parse(sessionStorage.duo||'{}');for(const d of D)if(s[d.id]>0)sel[d.id]=Math.min(99,s[d.id]|0)}catch{}
+$('m').innerHTML=C.map(([k,t])=>`<section id="${k}"><div><h2>${t}</h2><div class="l">${D.filter(d=>d.c===k).map(d=>`<article><button class="p" data-v="${d.id}" aria-label="Voir en 3D : ${d.n}"><img src="plats/${d.id}.webp" width="900" height="680" loading="lazy" alt=""></button><div class="t"><h3>${d.n}</h3><b>${eu(d.p)}</b></div><p>${d.d}</p><div class="r"><button data-v="${d.id}">Voir en 3D</button><button class="o" data-a="${d.id}"></button></div></article>`).join('')}</div></div></section>`).join('');
+const draw=()=>{const k=D.filter(d=>sel[d.id]),n=k.reduce((s,d)=>s+sel[d.id],0),t=eu(k.reduce((s,d)=>s+sel[d.id]*d.p,0));
+ document.querySelectorAll('[data-a]').forEach(b=>b.textContent=sel[b.dataset.a]?`Ajouté (${sel[b.dataset.a]})`:'Ajouter');
+ if(cur)$('va').textContent=sel[cur.id]?`Ajouté (${sel[cur.id]})`:'Ajouter à ma sélection';
+ $('bar').hidden=!n;$('bt').textContent=`${n} ${n>1?'plats':'plat'}, ${t}`;$('ov').textContent=t;
+ $('ol').innerHTML=k.map(d=>`<li><span>${d.n}</span><span class="q"><button class="o" data-m="${d.id}" aria-label="Retirer un ${d.n}">−</button>${sel[d.id]}<button class="o" data-a2="${d.id}" aria-label="Ajouter un ${d.n}">+</button></span><b>${eu(d.p*sel[d.id])}</b></li>`).join('');
+ if(!n&&$('o').open)$('o').close();try{sessionStorage.duo=JSON.stringify(sel)}catch{}};
+const add=(i,q)=>{sel[i]=Math.min(99,(sel[i]||0)+q);if(sel[i]<1)delete sel[i];draw()};
+// La visionneuse 3D n'est téléchargée qu'à la première ouverture, pour que le menu reste léger.
+// Dans un cadre, les fichiers .glb ne sont pas toujours servis : on lit alors plats/<id>.json, le même modèle en texte.
+if(window.top!==window){const f0=window.fetch.bind(window),c0=URL.createObjectURL.bind(URL),r0=URL.revokeObjectURL.bind(URL),bl=new Map();
+ URL.createObjectURL=b=>{const u=c0(b);bl.set(u,b);return u};URL.revokeObjectURL=u=>{bl.delete(u);r0(u)};
+ window.fetch=async(q,o)=>{const u=String(q?.url||q);if(bl.has(u))return new Response(bl.get(u));const m=/plats\/(\w+)\.glb$/.exec(u);if(!m)return f0(q,o);
+  const r=await f0(`plats/${m[1]}.json`);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),tx=new TextDecoder();let t='',n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;t+=tx.decode(value,{stream:true});if(cur?.id===m[1]&&!$('po').hidden)say(`Chargement du plat en 3D (${mo(m[1])})`,Math.min(.95,n/(KO[m[1]]*1365)))}
+  const b=atob(JSON.parse(t)[0].glb),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Response(a,{headers:{'content-type':'model/gltf-binary'}})}}
+const load=()=>lib??=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='model-viewer-umd.min.js';s.onload=ok;s.onerror=()=>{lib=null;ko()};document.head.append(s)});
+const say=(t,p)=>{$('sx').textContent=t;$('pg').hidden=p==null;$('pg').firstChild.style.width=(p||0)*100+'%'};
+async function show(id){cur=by(id);const me=cur;$('vn').textContent=cur.n;$('vp').textContent=eu(cur.p);$('vd').textContent=cur.d;$('po').src=`plats/${id}.webp`;$('po').hidden=false;$('ar').hidden=true;$('mv').replaceChildren();mv=null;draw();if(!$('v').open)$('v').showModal();say(`Chargement du plat en 3D (${mo(id)})`,.02);
+ try{await load()}catch{return cur===me&&say('La 3D n’a pas pu se charger. Vérifiez la connexion, puis rouvrez le plat.')}
+ if(cur!==me||!$('v').open)return;const e=document.createElement('model-viewer');mv=e;
+ const at={src:`plats/${id}.glb`,alt:cur.n+' en 3D','camera-controls':'','touch-action':'none','camera-orbit':'0deg 52deg 105%','min-camera-orbit':'auto 5deg 45%','max-camera-orbit':'auto 88deg 160%','shadow-intensity':'1','shadow-softness':'.8',exposure:'1','tone-mapping':'neutral','interaction-prompt':'none'};
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){at['auto-rotate']='';at['auto-rotate-delay']='600';at['rotation-per-second']='18deg'}
+ // La réalité augmentée est bloquée quand la page est affichée dans un cadre : elle ne s'active que sur un hébergement direct.
+ if(window.top===window){at.ar='';at['ar-modes']='webxr scene-viewer quick-look'}
+ for(const k in at)e.setAttribute(k,at[k]);
+ e.addEventListener('progress',v=>window.top===window&&mv===e&&$('po').hidden===false&&say(`Chargement du plat en 3D (${mo(id)})`,v.detail.totalProgress));
+ e.addEventListener('load',()=>{if(mv!==e)return;$('po').hidden=true;say('Glissez pour tourner, pincez pour zoomer');$('ar').hidden=!e.canActivateAR});
+ e.addEventListener('error',()=>mv===e&&say('La 3D n’a pas pu s’afficher sur cet appareil. Voici l’image du plat.'));
+ const h=document.createElement('span');h.slot='ar-button';e.append(h);$('mv').append(e)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.v)show(d.v);else if(d.a)add(d.a,1);else if(d.a2)add(d.a2,1);else if(d.m)add(d.m,-1);else if('x'in d)b.closest('dialog').close();
+ else if(b.id==='va')add(cur.id,1);else if(b.id==='vs')show(D[(D.indexOf(cur)+1)%D.length].id);else if(b.id==='bar')$('o').showModal();else if(b.id==='oc'){sel={};draw()}else if(b.id==='ar')mv?.activateAR()});
+$('v').addEventListener('close',()=>{$('mv').replaceChildren();mv=null;cur=null});
+// Le QR code d'une table se termine par #table-4
+const tab=()=>{const t=/^#table-(\d{1,3})$/.exec(location.hash);if(t){$('tb').textContent=$('ot').textContent='Table '+t[1];$('tb').hidden=false;$('ot').textContent='Ma sélection, table '+t[1]}};
+addEventListener('hashchange',tab);tab();draw();
+}</script></body></html>
